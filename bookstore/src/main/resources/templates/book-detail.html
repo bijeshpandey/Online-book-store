@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${book.title})}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div class="detail">
+        <img th:src="${book.imageUrl}" class="cover-lg" onerror="this.style.display='none'">
+        <div>
+            <h1 th:text="${book.title}"></h1>
+            <p class="muted">by <span th:text="${book.author}"></span></p>
+            <p class="price-lg">₹<span th:text="${book.price}"></span></p>
+            <p th:text="${book.description}"></p>
+            <p class="stock" th:text="${book.stock > 0} ? 'In stock: ' + ${book.stock} : 'Out of stock'"></p>
+            <form th:action="@{/cart/add}" method="post" th:if="${book.stock > 0}">
+                <input type="hidden" name="bookId" th:value="${book.id}">
+                <input type="number" name="quantity" value="1" min="1" th:max="${book.stock}">
+                <button class="btn btn-primary" type="submit">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

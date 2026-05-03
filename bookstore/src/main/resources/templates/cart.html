@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My Cart')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <h1>My Cart</h1>
+    <p th:if="${#lists.isEmpty(items)}" class="muted">Your cart is empty.</p>
+    <table th:if="${!#lists.isEmpty(items)}" class="table">
+        <thead><tr><th>Book</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="i : ${items}">
+            <td th:text="${i.book.title}"></td>
+            <td>₹<span th:text="${i.book.price}"></span></td>
+            <td th:text="${i.quantity}"></td>
+            <td>₹<span th:text="${i.book.price.multiply(new java.math.BigDecimal(i.quantity))}"></span></td>
+            <td>
+                <form th:action="@{/cart/remove/{id}(id=${i.id})}" method="post">
+                    <button class="btn btn-outline">Remove</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div th:if="${!#lists.isEmpty(items)}" class="checkout-bar">
+        <h3>Total: ₹<span th:text="${total}"></span></h3>
+        <form th:action="@{/checkout}" method="post">
+            <button class="btn btn-primary">Place Order</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

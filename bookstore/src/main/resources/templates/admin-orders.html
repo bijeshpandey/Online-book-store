@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('All Orders')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <h1>All Orders</h1>
+    <table class="table">
+        <thead><tr><th>ID</th><th>User</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.id}"></td>
+            <td th:text="${o.user.username}"></td>
+            <td th:text="${#temporals.format(o.orderDate,'dd MMM yyyy HH:mm')}"></td>
+            <td>₹<span th:text="${o.totalAmount}"></span></td>
+            <td><span class="badge" th:text="${o.status}"></span></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

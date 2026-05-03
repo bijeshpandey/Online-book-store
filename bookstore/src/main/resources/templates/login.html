@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Login')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container narrow">
+    <div class="card auth-card">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <label>Username</label>
+            <input name="username" required>
+            <label>Password</label>
+            <input name="password" type="password" required>
+            <button class="btn btn-primary block" type="submit">Login</button>
+            <p class="error" id="err"></p>
+        </form>
+        <p class="muted">No account? <a th:href="@{/register}">Register</a></p>
+        <p class="muted small">Demo: admin/admin123 · user/user123</p>
+    </div>
+</main>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const res = await fetch('/api/auth/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    if (res.ok) {
+        const json = await res.json();
+        localStorage.setItem('jwt', json.token);
+        window.location = '/';
+    } else {
+        document.getElementById('err').innerText = 'Invalid credentials';
+    }
+});
+</script>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

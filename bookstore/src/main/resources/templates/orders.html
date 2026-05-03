@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My Orders')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <h1>My Orders</h1>
+    <p th:if="${#lists.isEmpty(orders)}" class="muted">No orders yet.</p>
+    <div th:each="o : ${orders}" class="card order-card">
+        <div class="order-head">
+            <strong>Order #<span th:text="${o.id}"></span></strong>
+            <span th:text="${#temporals.format(o.orderDate,'dd MMM yyyy HH:mm')}"></span>
+            <span class="badge" th:text="${o.status}"></span>
+        </div>
+        <ul>
+            <li th:each="i : ${o.items}">
+                <span th:text="${i.book.title}"></span> ×
+                <span th:text="${i.quantity}"></span> —
+                ₹<span th:text="${i.price}"></span>
+            </li>
+        </ul>
+        <p><strong>Total: ₹<span th:text="${o.totalAmount}"></span></strong></p>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

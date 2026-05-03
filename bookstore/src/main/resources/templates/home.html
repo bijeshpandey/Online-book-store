@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home — BookStore')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <section class="hero">
+        <h1>Discover Your Next Favorite Book</h1>
+        <p>Curated catalog · secure checkout · fast delivery</p>
+        <form method="get" th:action="@{/}" class="search-form">
+            <input type="text" name="q" th:value="${q}" placeholder="Search by title or author...">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </section>
+    <section class="grid">
+        <article th:each="b : ${books}" class="card">
+            <img th:src="${b.imageUrl}" alt="cover" class="cover" onerror="this.style.display='none'">
+            <h3 th:text="${b.title}"></h3>
+            <p class="muted" th:text="${b.author}"></p>
+            <p class="price">₹<span th:text="${b.price}"></span></p>
+            <p class="stock" th:text="${b.stock > 0} ? 'In stock: ' + ${b.stock} : 'Out of stock'"></p>
+            <a th:href="@{/books/{id}(id=${b.id})}" class="btn btn-outline">View</a>
+        </article>
+    </section>
+    <p th:if="${#lists.isEmpty(books)}" class="muted center">No books found.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

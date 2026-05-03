@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container narrow">
+    <div class="card auth-card">
+        <h2>Create Account</h2>
+        <form id="regForm">
+            <label>Username</label><input name="username" required minlength="3">
+            <label>Email</label><input name="email" type="email" required>
+            <label>Password</label><input name="password" type="password" required minlength="6">
+            <button class="btn btn-primary block" type="submit">Register</button>
+            <p class="error" id="err"></p>
+        </form>
+        <p class="muted">Already have an account? <a th:href="@{/login}">Login</a></p>
+    </div>
+</main>
+<script>
+document.getElementById('regForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const res = await fetch('/api/auth/register', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    if (res.ok) window.location = '/login';
+    else document.getElementById('err').innerText = (await res.json()).error || 'Registration failed';
+});
+</script>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Bookstore</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="navbar">
+    <div class="container nav-inner">
+        <a class="brand" th:href="@{/}">📚 BookStore</a>
+        <div class="nav-links">
+            <a th:href="@{/}">Home</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/cart}">Cart</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/orders}">My Orders</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/books}">Manage Books</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/orders}">All Orders</a>
+            <span sec:authorize="isAuthenticated()" class="user-info">
+                Hi, <strong sec:authentication="name"></strong>
+            </span>
+            <form sec:authorize="isAuthenticated()" th:action="@{/api/auth/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn btn-outline">Logout</button>
+            </form>
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn btn-outline">Login</a>
+            <a sec:authorize="!isAuthenticated()" th:href="@{/register}" class="btn btn-primary">Register</a>
+        </div>
+    </div>
+</nav>
+<footer th:fragment="footer" class="footer">
+    <div class="container">© 2025 BookStore — Built with Spring Boot + Thymeleaf + JWT</div>
+</footer>
+</body>
+</html>
